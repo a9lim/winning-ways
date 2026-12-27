@@ -1,0 +1,12 @@
+# A development tool: it writes tests/fixtures/ogdoad.lua and nothing here ships.
+[package]
+name = "winning-ways-fixtures"
+version = "0.0.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[dependencies]
+ogdoad = "2"
+
+[workspace]

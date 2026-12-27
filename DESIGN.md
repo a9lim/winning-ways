@@ -558,7 +558,7 @@ it only reflects which card you put first.
 
 ## 10. Facts this rests on
 
-Checked with ogdoad's Python bindings unless marked standard.
+Checked with ogdoad unless marked standard.
 
 - **Cut values:** {3|7} = 4, {3|4} = 3½, {3|} = 4, {|2} = 0, {|} = 0, {5|5} = 5*, {9|5} = 7±2 and {6|4} = 5±1.
   {6|4} is confused with exactly 4, 5 and 6, and 5* is confused with 5.
@@ -640,7 +640,7 @@ Built and tested (`src/engine/`, `tests/`).
   when every card is a number. It returns the total (the Left stop), the number each card ends on, and who moved
   where. Equal moves go to the hotter card, then the leftmost.
 - **Numbers' temperature** is reported as −1, following ogdoad.
-- **Tests:** `tools/fixtures.py` writes `tests/fixtures/ogdoad.lua`, and `scripts/test` checks the engine against all
+- **Tests:** `tools/fixtures` writes `tests/fixtures/ogdoad.lua`, and `scripts/test` checks the engine against all
   of it:
   - 240 random games: canonical forms, stops, temperatures, means, birthdays, heating by 1, cooling by 1 and by ½,
     and the ranks each one plays as;

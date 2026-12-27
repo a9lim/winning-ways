@@ -9,7 +9,7 @@ card fronts, Moves, ω eating, the jokers, the Blinds and the decks are built. `
 - **The maths is exact.** Every value a card holds is a real surreal number or short game, and every rule is a
   theorem or definition from the literature. Where a mechanic is Balatro-layer rather than maths (ω's bonus chips),
   `DESIGN.md` says so. Never approximate a game by its mean or its stops unless a rule calls for it.
-- **ogdoad is the oracle, not a dependency.** `~/Work/ogdoad` and its Python bindings generate fixtures and check
+- **ogdoad is the oracle, not a dependency.** The `ogdoad` crate (`~/Work/ogdoad`) generates fixtures and checks
   claims. ogdoad is AGPL, so none of its code ships in this MIT mod; the runtime is pure Lua.
 - **Check a fact before writing it down.** Add each one to `DESIGN.md` § 10 with how it was checked, or mark it
   standard.
@@ -40,7 +40,7 @@ card fronts, Moves, ω eating, the jokers, the Blinds and the decks are built. `
 | `localization/en-us.lua` | all text, in vanilla's voice (see Text) |
 | `art/` | Fable's sheet programs on `art/pixel.py`; `art/build.py` rebuilds `assets/`; `art/NOTES.md` has provenance |
 | `assets/parts.lua` | built by `art/parts.py`: the index alphabet, pips, layouts and inks that `src/fronts.lua` composes from |
-| `tools/fixtures.py` | regenerates `tests/fixtures/ogdoad.lua` from ogdoad |
+| `tools/fixtures/` | a small Rust program that regenerates `tests/fixtures/ogdoad.lua` from ogdoad |
 | `tests/` | unit tests on LuaJIT (`known_test.lua`, `ogdoad_test.lua`, `hands_test.lua`, `fronts_test.lua`); `ingame.lua` |
 | `DESIGN.md` | the rules; § 11 is the engine |
 
@@ -72,8 +72,8 @@ save format.
 - `WINNINGWAYS_RUNTEST_SHOT=<prefix> scripts/runtest` also saves two screenshots of the run (The Heap's chip, the
   Field Deck's back, the jokers in their slots) as `<prefix>-1.png` and `<prefix>-2.png`.
 - After changing the engine, the ogdoad fixtures must still pass. Regenerate them with
-  `~/.venv/bin/python -I tools/fixtures.py` (about 2.5 minutes, deterministic) only when the fixture script itself
-  changes.
+  `cargo run --release --manifest-path tools/fixtures/Cargo.toml` (seconds, deterministic) only when the generator
+  itself changes.
 - `scripts/selftest` boots the game with `tests/ingame.lua`, checks at the main menu that the engine loaded and
   works on the game's own LuaJIT, and quits. It needs Steam running (`open -g -a Steam`) and the mod in `Mods/`.
   Grow it as content arrives, following Quintessence's self-test (`~/Work/quintessence/tests/ingame.lua`).

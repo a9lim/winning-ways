@@ -1,4 +1,4 @@
--- The engine against ogdoad: every case in tests/fixtures/ogdoad.lua (made by tools/fixtures.py).
+-- The engine against ogdoad: every case in tests/fixtures/ogdoad.lua (made by tools/fixtures).
 local E = dofile("tests/engine.lua")
 local N, G, P, nim = E.num, E.game, E.play, E.nim
 local F = dofile("tests/fixtures/ogdoad.lua")
