@@ -1,4 +1,4 @@
-# AGENTS.md — Winning Ways editing contract
+# AGENTS.md — Winning Ways
 
 Winning Ways is a Balatro mod on Steamodded. Card values are Conway's numbers and games. The engine, values, value-drawn
 card fronts, Moves, ω eating, the jokers, the Blinds and the decks are built. `DESIGN.md` is the source of truth for the rules: its
@@ -8,12 +8,12 @@ card fronts, Moves, ω eating, the jokers, the Blinds and the decks are built. `
 
 - **The maths is exact.** Every value a card holds is a real surreal number or short game, and every rule is a
   theorem or definition from the literature. Where a mechanic is Balatro-layer rather than maths (ω's bonus chips),
-  `DESIGN.md` says so. Never approximate a game by its mean or its stops unless a rule calls for it.
+  `DESIGN.md` says so. A game is approximated by its mean or its stops only where a rule calls for it.
 - **ogdoad is the oracle, not a dependency.** The `ogdoad` crate (`~/Work/ogdoad`) generates fixtures and checks
   claims. ogdoad is AGPL, so none of its code ships in this MIT mod; the runtime is pure Lua.
-- **Check a fact before writing it down.** Add each one to `DESIGN.md` § 10 with how it was checked, or mark it
-  standard.
-- **Credit sources in the README.** UnStable's ranks inspired this mod, and its code is never copied.
+- **Facts are checked before they're written down.** Each goes into `DESIGN.md` § 10 with how it was checked, or
+  is marked standard, so a reader can tell a verified claim from a recalled one.
+- **Sources are credited in the README.** UnStable's ranks inspired this mod, and its code is never copied.
 
 ## Map
 
@@ -45,7 +45,7 @@ card fronts, Moves, ω eating, the jokers, the Blinds and the decks are built. `
 | `DESIGN.md` | the rules; § 11 is the engine |
 
 Engine modules (`src/engine/`) are pure Lua with no game state; `src/cards.lua` is where they meet the game.
-Inside it, `Gm` is the engine's game module: never name it `G`, which is Balatro's global.
+Inside it, `Gm` is the engine's game module, named so because `G` is Balatro's global and a local `G` would shadow it.
 Each one takes the shared engine table as its chunk argument
 (`loadfile(path)(E)` in tests, `SMODS.load_file(path)(E)` in the game), and they load in the order num, game, nim,
 play, hands. Values print and parse in one ASCII notation (`3`, `-7/2`, `w/2-1`, `w^2+w`, `{9|5}`), which doubles as the
@@ -67,13 +67,13 @@ save format.
 - `WINNINGWAYS_SHOWCASE=<png> balala` lays out the born ranks and every kind of value-drawn front beside vanilla
   cards, screenshots them and quits; add `WINNINGWAYS_SHOWCASE_PALETTE=lc|hc` to force the palette (the settings are
   put back). `WINNINGWAYS_SHOWCASE_SET=moves` (with the vouchers) or `=jokers` shows those instead, and `=omega` shows
-  ω cards, ω² cards and wilds on every enhancement and edition. Use it after any art or drawing change. `=tooltips` hovers each card in turn and
-  saves one shot per tooltip as `<png>-<key>.png`; use it after a text change.
+  ω cards, ω² cards and wilds on every enhancement and edition. It's the check for an art or drawing change. `=tooltips` hovers each card in turn and
+  saves one shot per tooltip as `<png>-<key>.png`, the check for a text change.
 - `WINNINGWAYS_RUNTEST_SHOT=<prefix> scripts/runtest` also saves two screenshots of the run (The Heap's chip, the
   Field Deck's back, the jokers in their slots) as `<prefix>-1.png` and `<prefix>-2.png`.
-- After changing the engine, the ogdoad fixtures must still pass. Regenerate them with
+- An engine change has to keep the ogdoad fixtures passing. They're regenerated with
   `cargo run --release --manifest-path tools/fixtures/Cargo.toml` (seconds, deterministic) only when the generator
-  itself changes.
+  itself changes, since fixtures regenerated to match the engine would check nothing.
 - `scripts/selftest` boots the game with `tests/ingame.lua`, checks at the main menu that the engine loaded and
   works on the game's own LuaJIT, and quits. It needs Steam running (`open -g -a Steam`) and the mod in `Mods/`.
   Grow it as content arrives, following Quintessence's self-test (`~/Work/quintessence/tests/ingame.lua`).
